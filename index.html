@@ -22811,7 +22811,20 @@ window.addEventListener("load", () => {
     0 100%, 0 18%, 12% 0
   );
 }
+/* update heading  */
+@media (max-width: 600px) {
+    #bjaFooterV3 {
+        overflow: hidden;
+        padding: 10px 0;
+    }
 
+    #bjaFooterV3 .bja-cursor-wave-v3 {
+        display: block;
+        width: 100%;
+        height: 75px;
+        overflow: visible;
+    }
+}
 </style>
 
 <script>
@@ -23625,83 +23638,74 @@ window.addEventListener("load", () => {
 
   ScrollTrigger.refresh();
 });
-// update network heading
-/* FM NETWORK HEADING — SEQUENTIAL SCRUB */
 
-window.addEventListener("load", () => {
-  if (!window.gsap || !window.ScrollTrigger) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  const heading = document.querySelector(".fm-network-heading");
-  if (!heading) return;
-
-  const eyebrow = heading.querySelector("span");
-  const title = heading.querySelector("h3");
-  const emphasis = title?.querySelector("em");
-
-  if (!eyebrow || !title || !emphasis) return;
-
-  // Split heading into two separate reveal lines
-  const firstPart = document.createElement("span");
-  firstPart.className = "fm-network-title-part";
-  firstPart.textContent = "Meet My";
-
-  title.innerHTML = "";
-  title.append(firstPart, document.createTextNode(" "));
-  title.appendChild(emphasis);
-
-  const elements = [eyebrow, firstPart, emphasis];
-
-  gsap.set(elements, {
-    opacity: 0,
-    x: -65,
-    rotationY: -20,
-    transformOrigin: "left center",
-    clipPath: "inset(0 100% 0 0)"
-  });
-
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: heading,
-      start: "top 88%",
-      end: "bottom 40%",
-      scrub: 2.5,
-      invalidateOnRefresh: true
-    }
-  });
-
-  tl.to(eyebrow, {
-    opacity: 1,
-    x: 0,
-    rotationY: 0,
-    clipPath: "inset(0 0% 0 0)",
-    duration: 0.8,
-    ease: "none"
-  });
-
-  tl.to(firstPart, {
-    opacity: 1,
-    x: 0,
-    rotationY: 0,
-    clipPath: "inset(0 0% 0 0)",
-    duration: 1,
-    ease: "none"
-  });
-
-  tl.to(emphasis, {
-    opacity: 1,
-    x: 0,
-    rotationY: 0,
-    clipPath: "inset(0 0% 0 0)",
-    duration: 1,
-    ease: "none"
-  });
-
-  ScrollTrigger.refresh();
-});
 </script>
+<script>
+(() => {
+    const footer = document.querySelector("#bjaFooterV3");
+    const svg = document.querySelector("#bjaCursorWaveV3");
+    const path = document.querySelector("#bjaCursorPathV3");
 
+    if (!footer || !svg || !path) return;
+
+    const SIDE_GAP = 100;
+    const WIDTH = 1440;
+
+    let targetX = 720;
+    let targetY = 70;
+    let currentX = 720;
+    let currentY = 70;
+    let animationFrame = null;
+    let mobileTime = 0;
+
+    const isMobile = window.matchMedia("(max-width: 600px)");
+
+    function updateCurve() {
+        if (isMobile.matches) {
+            mobileTime += 0.035;
+
+            targetX = 720 + Math.sin(mobileTime) * 260;
+            targetY = 70 + Math.sin(mobileTime * 1.5) * 24;
+        }
+
+        currentX += (targetX - currentX) * 0.09;
+        currentY += (targetY - currentY) * 0.09;
+
+        path.setAttribute(
+            "d",
+            `M${SIDE_GAP} 70 Q${currentX} ${currentY} ${WIDTH - SIDE_GAP} 70`
+        );
+
+        animationFrame = requestAnimationFrame(updateCurve);
+    }
+
+    footer.addEventListener("pointermove", (e) => {
+        if (isMobile.matches || e.pointerType === "touch") return;
+
+        const rect = svg.getBoundingClientRect();
+
+        targetX = Math.max(
+            SIDE_GAP,
+            Math.min(
+                WIDTH - SIDE_GAP,
+                ((e.clientX - rect.left) / rect.width) * WIDTH
+            )
+        );
+
+        targetY = ((e.clientY - rect.top) / rect.height) * 140;
+    });
+
+    footer.addEventListener("pointerleave", () => {
+        targetX = 720;
+        targetY = 70;
+    });
+
+    if (!animationFrame) {
+        updateCurve();
+    }
+
+})();
+</script>
 
 
 
