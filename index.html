@@ -1589,6 +1589,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   <!-- INTRO HERO -->
   <div class="aee-hero">
+    <!-- COLLEGE BACKGROUND -->
+    <div class="aee-college-bg" aria-hidden="true">
+      <img src="imgs/gcmt/Gagan College Sketch Poster.png" alt="">
+    </div>
 
     <!-- <div class="aee-topbar">
       <span class="aee-brand">AMAN KUMAR</span>
@@ -1609,7 +1613,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="aee-hero-visual aee-reveal">
 
         <div class="aee-portrait-oval">
-          <img src="imgs/grd.png"
+          <img src="imgs/Graduate/8.png"
                alt="Aman Kumar">
         </div>
 
@@ -1622,18 +1626,19 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="aee-hero-copy aee-reveal">
 
         <span class="aee-eyebrow">
-  <i></i> THE STORY BEHIND THE DEVELOPER
-</span>
-        <p class="aee-intro-paragraph">
-  Every dream has a beginning, and mine found its direction
-  through learning and technology. From the first steps of my
-  academic journey to discovering the art of creating for the
-  digital world, every experience has become a part of my story.
-</p>
+          <i></i> THE STORY BEHIND THE DEVELOPER
+        </span>
 
-       <button class="aee-discover" id="aeeDiscover" type="button">
-  EXPLORE MY STORY <span>↗</span>
-</button>
+        <p class="aee-intro-paragraph">
+          Every dream has a beginning, and mine found its direction
+          through learning and technology. From the first steps of my
+          academic journey to discovering the art of creating for the
+          digital world, every experience has become a part of my story.
+        </p>
+
+        <button class="aee-discover" id="aeeDiscover" type="button">
+          EXPLORE MY STORY <span>↗</span>
+        </button>
 
       </div>
 
@@ -1641,8 +1646,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <!-- HUGE TYPOGRAPHY -->
     <div class="aee-hero-name aee-reveal">
-      <span style="color:#734425">Aman</span>
-      <strong>Kumar</strong>
+
+      <span style="
+        font-weight: 800;
+        color: #734425;
+        opacity: 0.55;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 45%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 45%, transparent 100%);
+        text-shadow: 2px 3px 8px rgba(115,68,37,0.15);
+      ">Aman</span>
+
+      <strong style="
+        font-weight: 800;
+        color: #A18A73;
+        opacity: 0.50;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 45%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 45%, transparent 100%);
+        text-shadow: 2px 3px 8px rgba(115,68,37,0.12);
+      ">Kumar</strong>
+
     </div>
 
     <div class="aee-hero-bottom">
@@ -1870,7 +1892,7 @@ document.addEventListener("DOMContentLoaded", () => {
   position: relative;
   z-index: 2;
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(65px, 11vw, 145px);
+  font-size: clamp(55px, 9vw, 135px);
   font-weight: 900;
   line-height: .9;
   letter-spacing: -6px;
@@ -1883,7 +1905,7 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 
 #amanEditorialEdu .aee-hero-name strong {
-color: #8c7868;
+  color: #734425;
   font-weight: 900;
   margin-left: 12px;
   display: inline-block;
@@ -1903,7 +1925,6 @@ color: #8c7868;
   position: relative;
   z-index: 2;
 }
-
 
 /* TABLET */
 @media (max-width: 900px) {
@@ -1928,7 +1949,6 @@ color: #8c7868;
     letter-spacing: -5px;
   }
 }
-
 
 /* MOBILE */
 @media (max-width: 650px) {
@@ -2028,7 +2048,6 @@ color: #8c7868;
   }
 }
 
-
 /* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   #amanEditorialEdu *,
@@ -2039,8 +2058,227 @@ color: #8c7868;
   }
 }
 
-</style>
+#amanEditorialEdu .aee-hero {
+  position: relative;
+  isolation: isolate;
+}
 
+#amanEditorialEdu .aee-college-bg {
+  position: absolute;
+  top: 90px;
+  right: -6.5%;
+  bottom: 75px;
+  width: 62%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#amanEditorialEdu .aee-college-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+
+  filter: blur(5px);
+  opacity: 0.17;
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 78% at 70% 50%,
+    #000 30%,
+    rgba(0,0,0,.7) 65%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    ellipse 82% 78% at 70% 50%,
+    #000 30%,
+    rgba(0,0,0,.7) 65%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 900px) {
+  #amanEditorialEdu .aee-college-bg {
+    right: -5%;
+    width: 65%;
+  }
+}
+
+@media (max-width: 650px) {
+  #amanEditorialEdu .aee-college-bg {
+    top: 350px;
+    right: -5%;
+    bottom: 100px;
+    width: 100%;
+  }
+
+  #amanEditorialEdu .aee-college-bg img {
+    opacity: 0.10;
+  }
+}
+
+#main {
+  width: 100%;
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow: visible;
+}
+
+#amanEditorialEdu {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  position: relative;
+}
+
+#amanEditorialEdu {
+  margin-top: 15px !important;
+}
+
+/* BG */
+.aee-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.aee-college-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aee-college-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.16;
+  filter: grayscale(100%);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 18%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.aee-college-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: auto;
+  width: 55%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/*
+.aee-college-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.16;
+}
+*/
+
+/*
+.aee-college-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 1;
+  filter: none !important;
+  transform: none;
+}
+*/
+
+.aee-college-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.30;
+  filter: none !important;
+}
+
+/* REMOVE SHAPE */
+#amanEditorialEdu .aee-portrait-oval {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  height: auto;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  transform: none;
+}
+
+#amanEditorialEdu .aee-portrait-oval::before,
+#amanEditorialEdu .aee-portrait-oval::after {
+  display: none !important;
+  content: none !important;
+}
+
+#amanEditorialEdu .aee-portrait-oval img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  clip-path: none !important;
+  mask: none !important;
+  border: none;
+  border-radius: 0;
+  filter: none;
+}
+
+@media (max-width: 650px) {
+  #amanEditorialEdu .aee-college-bg {
+    position: absolute;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 0;
+  }
+
+  #amanEditorialEdu .aee-college-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top center;
+  }
+
+  #amanEditorialEdu {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+</style>
 
 
 <!-- GSAP -->
@@ -2071,6 +2309,9 @@ color: #8c7868;
     const imageIndex = $(".aee-image-index");
     const imageStar = $(".aee-image-star");
 
+    /* RIGHT BACKGROUND IMAGE */
+    const collegeBg = $(".aee-college-bg");
+
     const copy = $(".aee-hero-copy");
     const eyebrow = $(".aee-eyebrow");
     const paragraph = $(".aee-intro-paragraph");
@@ -2094,7 +2335,6 @@ color: #8c7868;
             behavior: "smooth",
             block: "start"
           });
-
         }
 
       });
@@ -2107,7 +2347,6 @@ color: #8c7868;
 
     if (reduceMotion) return;
 
-
     // WAVE SETUP
     if (wavePath) {
 
@@ -2119,7 +2358,6 @@ color: #8c7868;
       });
 
     }
-
 
     // INITIAL POSITIONS
 
@@ -2144,6 +2382,12 @@ color: #8c7868;
       autoAlpha: 0
     });
 
+    /* RIGHT IMAGE INITIAL POSITION */
+    gsap.set(collegeBg, {
+      x: 120,
+      autoAlpha: 0
+    });
+
     gsap.set(copy, {
       x: 100,
       autoAlpha: 0
@@ -2157,7 +2401,6 @@ color: #8c7868;
       y: 25,
       autoAlpha: 0
     });
-
 
     // NAME INITIAL POSITIONS
 
@@ -2176,7 +2419,6 @@ color: #8c7868;
       autoAlpha: 0
     });
 
-
     // PAGE LOAD ANIMATION
 
     const tl = gsap.timeline({
@@ -2189,7 +2431,6 @@ color: #8c7868;
 
     });
 
-
     // TOPBAR
 
     tl.from($$(".aee-topbar > *"), {
@@ -2200,7 +2441,6 @@ color: #8c7868;
       stagger: 0.15
 
     });
-
 
     // WAVE LINE
 
@@ -2216,7 +2456,6 @@ color: #8c7868;
 
     }
 
-
     // LEFT IMAGE
 
     tl.to(visual, {
@@ -2227,7 +2466,6 @@ color: #8c7868;
 
     }, 0.6);
 
-
     tl.to(portrait, {
 
       scale: 1,
@@ -2236,7 +2474,6 @@ color: #8c7868;
 
     }, 0.75);
 
-
     tl.to(imageIndex, {
 
       y: 0,
@@ -2244,7 +2481,6 @@ color: #8c7868;
       duration: 0.9
 
     }, 1.2);
-
 
     tl.to(imageStar, {
 
@@ -2255,6 +2491,15 @@ color: #8c7868;
 
     }, 1.3);
 
+    /* RIGHT COLLEGE IMAGE ANIMATION */
+    tl.to(collegeBg, {
+
+      x: 0,
+      autoAlpha: 1,
+      duration: 1.8,
+      ease: "power3.out"
+
+    }, 0.45);
 
     // RIGHT INTRO
 
@@ -2265,7 +2510,6 @@ color: #8c7868;
       duration: 1.4
 
     }, 0.8);
-
 
     tl.to([
       eyebrow,
@@ -2280,7 +2524,6 @@ color: #8c7868;
 
     }, 1.15);
 
-
     // AMAN FROM LEFT
 
     tl.to(aman, {
@@ -2292,7 +2535,6 @@ color: #8c7868;
 
     }, 1.8);
 
-
     // KUMAR FROM RIGHT
 
     tl.to(kumar, {
@@ -2303,7 +2545,6 @@ color: #8c7868;
       ease: "power3.out"
 
     }, 2.05);
-
 
     // BOTTOM TEXT
 
@@ -2317,7 +2558,6 @@ color: #8c7868;
     }, 2.5);
 
   }
-
 
   if (document.readyState === "loading") {
 
@@ -2334,6 +2574,7 @@ color: #8c7868;
 
 })();
 </script>
+
 
 
 
@@ -6662,6 +6903,9 @@ function initFlyingHeading() {
 </script>
 
 
+
+
+
 <section id="momentRemember">
 
   <div class="mr-content">
@@ -10130,6 +10374,336 @@ html {
 
   observer.observe(section);
 })();
+</script>
+
+
+
+
+<!-- ================= GCMT ALIGARH SECTION ================= -->
+
+<section id="gcmtAligarhReveal">
+
+  <!-- LEFT BACKGROUND IMAGE -->
+  <div class="gar-image gar-left">
+    <img src="imgs/leftimg.png" alt="GCMT College Sketch">
+  </div>
+
+  <!-- RIGHT BACKGROUND IMAGE -->
+  <div class="gar-image gar-right">
+    <img src="imgs/gcmt/Gagan College Sketch Poster.png" alt="GCMT Block Sketch">
+  </div>
+
+  <!-- SOFT OVERLAY -->
+  <div class="gar-overlay"></div>
+
+  <!-- CENTER CONTENT -->
+  <div class="gar-content">
+
+    <div class="gar-line gar-line-left"></div>
+
+    <h2 class="gar-heading">
+      <span class="gar-gcmt">GCMT</span>
+      <span class="gar-aligarh">Aligarh</span>
+    </h2>
+
+    <div class="gar-line gar-line-right"></div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+/* ================= SECTION ================= */
+
+#gcmtAligarhReveal {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f8f1e7;
+  margin: 0;
+  padding: 80px 0;
+}
+
+/* ================= BACKGROUND IMAGES ================= */
+
+#gcmtAligarhReveal .gar-image {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  z-index: -2;
+}
+
+#gcmtAligarhReveal .gar-left {
+  left: 0;
+}
+
+#gcmtAligarhReveal .gar-right {
+  right: 0;
+}
+
+#gcmtAligarhReveal .gar-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.24;
+  filter: saturate(0.75);
+}
+
+/* ================= SOFT OVERLAY ================= */
+
+#gcmtAligarhReveal .gar-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(248,241,231,0.12),
+      rgba(248,241,231,0.72) 50%,
+      rgba(248,241,231,0.12)
+    );
+}
+
+/* ================= CONTENT ================= */
+
+#gcmtAligarhReveal .gar-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 0 5%;
+}
+
+#gcmtAligarhReveal .gar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -3px;
+  white-space: nowrap;
+  color: #734425;
+}
+
+#gcmtAligarhReveal .gar-gcmt,
+#gcmtAligarhReveal .gar-aligarh {
+  display: inline-block;
+}
+
+/* ================= DECORATIVE LINES ================= */
+
+#gcmtAligarhReveal .gar-line {
+  width: clamp(30px, 8vw, 130px);
+  height: 1px;
+  flex-shrink: 0;
+  background: #b89456;
+  transform-origin: center;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+  #gcmtAligarhReveal {
+    min-height: 65vh;
+    padding: 60px 0;
+  }
+
+  #gcmtAligarhReveal .gar-content {
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  #gcmtAligarhReveal .gar-heading {
+    font-size: clamp(36px, 9vw, 64px);
+    gap: 9px;
+    letter-spacing: -1.5px;
+  }
+
+  #gcmtAligarhReveal .gar-line {
+    width: 20px;
+  }
+
+  #gcmtAligarhReveal .gar-image img {
+    opacity: 0.20;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  #gcmtAligarhReveal .gar-heading {
+    font-size: 34px;
+    gap: 7px;
+  }
+
+  #gcmtAligarhReveal .gar-content {
+    gap: 8px;
+  }
+
+}
+
+</style>
+
+
+<!-- ================= GSAP ================= -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+
+(() => {
+
+  function initGCMTReveal() {
+
+    const section = document.querySelector("#gcmtAligarhReveal");
+
+    if (!section || section.dataset.ready === "true") return;
+
+    if (!window.gsap || !window.ScrollTrigger) return;
+
+    section.dataset.ready = "true";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const leftImage = section.querySelector(".gar-left");
+    const rightImage = section.querySelector(".gar-right");
+
+    const gcmt = section.querySelector(".gar-gcmt");
+    const aligarh = section.querySelector(".gar-aligarh");
+
+    const lines = section.querySelectorAll(".gar-line");
+
+    /* INITIAL STATES */
+
+    gsap.set(section, {
+      opacity: 1,
+      visibility: "visible"
+    });
+
+    gsap.set(leftImage, {
+      x: -100,
+      autoAlpha: 0
+    });
+
+    gsap.set(rightImage, {
+      x: 100,
+      autoAlpha: 0
+    });
+
+    gsap.set(gcmt, {
+      x: -100,
+      autoAlpha: 0
+    });
+
+    gsap.set(aligarh, {
+      x: 100,
+      autoAlpha: 0
+    });
+
+    gsap.set(lines, {
+      scaleX: 0
+    });
+
+    /* REVEAL ANIMATION */
+
+    const reveal = gsap.timeline({
+
+      scrollTrigger: {
+        trigger: section,
+        start: "top 85%",
+        end: "center 45%",
+        scrub: 1
+      }
+
+    });
+
+    reveal
+      .to(leftImage, {
+        x: 0,
+        autoAlpha: 1,
+        duration: 1
+      }, 0)
+
+      .to(rightImage, {
+        x: 0,
+        autoAlpha: 1,
+        duration: 1
+      }, 0)
+
+      .to(gcmt, {
+        x: 0,
+        autoAlpha: 1,
+        duration: 1
+      }, 0.2)
+
+      .to(aligarh, {
+        x: 0,
+        autoAlpha: 1,
+        duration: 1
+      }, 0.2)
+
+      .to(lines, {
+        scaleX: 1,
+        duration: 0.8
+      }, 0.5);
+
+
+    /* CONTINUOUS SCROLL FADE OUT */
+
+    gsap.to(section, {
+
+      opacity: 0,
+      ease: "none",
+
+      scrollTrigger: {
+        trigger: section,
+        start: "bottom 75%",
+        end: "bottom 5%",
+        scrub: true
+      }
+
+    });
+
+    ScrollTrigger.refresh();
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initGCMTReveal
+    );
+
+  } else {
+
+    initGCMTReveal();
+
+  }
+
+})();
+
 </script>
 
 
